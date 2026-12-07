@@ -2,6 +2,50 @@
 CHANGELOG
 =========
 
+1.44.20
+=======
+
+* api-change:``assurance``: Minor formatting updates - no functional change
+* api-change:``chime-sdk-voice``: Amazon Chime SDK Voice Connector write operations now list ConflictException as a possible error when concurrent updates to the same Voice Connector conflict.
+* api-change:``cloudhsmv2``: Add PENDING ROLLBACK as a possible CloudHSM Cluster state
+* api-change:``connect``: Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances.
+* api-change:``groundstation``: Provides ability for customers to specify signal bandwidth in their UplinkSpectrumConfig for their AntennaUplinkConfig. Added dataflowId to DescribeContact, and DescribeContactVersion API calls.
+* api-change:``iam``: Updates length limits for IdentityCenterInstanceArn and IdentityStoreArn, and AWS service reference information for identity provider deletion, delegation requests, and agent and workload identity.
+* api-change:``organizations``: This release adds one-time passcode verification for organization invitations. It introduces the ResendOneTimePasscode API and an optional OneTimePasscode parameter for AcceptHandshake.
+* api-change:``partnercentral-account``: Adds business plan APIs to AWS Partner Central. Partners can create and manage business plans with plan items and attachments, link plan items to opportunities and Demand Generator campaigns, submit plans for AWS review, and choose whether AWS can make changes to their plans.
+* api-change:``pcs``: Change API Reference Documentation for JobSubmitPlugin name
+* api-change:``redshift-data``: Documentation updates for using the Amazon Redshift Data API on Amazon Redshift Serverless with express configuration
+* api-change:``sagemaker``: SageMaker Training Plans can now be used with multiple SageMaker resource types
+* api-change:``storagegateway``: Adds LDAPS support for S3 File Gateway connections to Active Directory. Use the new UpdateSMBLdapsSettings API to switch directory traffic to LDAPS and upload your CA certificate bundle. DescribeSMBSettings now returns the LDAP transport and each stored certificate's common name, issuer and expiry.
+* api-change:``sts``: AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.
+* api-change:``workspaces``: Adds an optional AgenticManagementMode to agentic persona configurations, so customers can choose whether Amazon or the customer manages the agent on WorkSpaces created from them. If omitted, the persona configuration is Amazon managed.
+* bugfix:HTTP: Fixes a regression where truncated non-streaming response bodies were no longer retried.
+
+
+1.44.19
+=======
+
+* api-change:``appfabric``: Documentation update release for AWS service
+* api-change:``application-insights``: Documentation update release for AWS service
+* api-change:``connect``: Updating workspace visibility in docs for end customer workspace launch
+* api-change:``connecthealth``: Documentation update for EncounterContext.unstructuredContext. The description now covers its two uses, background context the service uses to generate the clinical documentation after the session, and the optional periodontal exam setup block for real-time periodontal chart events (preview).
+* api-change:``controlcatalog``: Documentation update release for AWS service
+* api-change:``customer-profiles``: Amazon Connect Customer Profiles now supports domain replication for Amazon Connect Global Resiliency. Use CreateDomainReplicaDefinition, GetDomainReplicaDefinition, UpdateDomainReplicaDefinition, and ListDomainReplicaDefinitions to replicate a domain's configuration to the paired Region.
+* api-change:``efs``: We are changing the encryption controls for new file systems to always create encrypted file systems. Starting in December 2026, all new file systems created will be encrypted.
+* api-change:``endpoint-rules``: Update endpoint-rules client to latest version
+* api-change:``groundstation``: Documentation update release for AWS service
+* api-change:``invoicing``: Add Zip as an AWS-supported 3rd party procurement portal.
+* api-change:``marketplace-catalog``: This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type.
+* api-change:``marketplace-reporting``: This release adds data subscription APIs to Marketplace Reporting. Sellers can create and manage subscriptions that deliver their marketplace reporting datasets to an Amazon S3 bucket they own.
+* api-change:``medialive``: AWS Elemental MediaLive adds a visibility mask (Vmask) profile with presets for Irdeto AB watermarking on CMAF Ingest and MediaPackage v2 outputs, adds frequency mode and initial offset controls to the Custom profile, and adds support for Dolby Vision profile 8.4 (HLG) in H.265 outputs.
+* api-change:``medical-imaging``: Documentation update release for AWS service
+* api-change:``partnercentral-analytics``: This release adds the Partner Central Analytics API. AWS Partners can create and manage data subscriptions that deliver Partner Central analytics datasets to an Amazon S3 bucket they own.
+* api-change:``quicksight``: Adds support for new capability configurations.
+* api-change:``wickr``: Adds support for tagging AWS Wickr networks through the Wickr Admin SDK, including tag-on-create and operations to add, remove, and list resource tags.
+* bugfix:StreamingBody: Use byte counts instead of element counts in ``StreamingBody.readinto`` and ``StreamingChecksumBody.readinto``. Fixes `#3869 <https://github.com/boto/botocore/issues/3869>`__
+* bugfix:monitoring: Fixes swapped arguments in the debug log message emitted when CSM truncates a value.
+
+
 1.44.18
 =======
 
